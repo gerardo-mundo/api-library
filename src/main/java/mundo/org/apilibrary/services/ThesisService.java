@@ -90,7 +90,7 @@ public class ThesisService {
                 -> new EntityNotFoundException("Thesis with ID: " + id + " not found"));
 
         thesisMapper.updateEntityFromDto(thesisDto, thesis);
-        return thesisMapper.toDto(thesisRepository.saveAndFlush(thesisMapper.toEntity(thesisDto)));
+        return thesisMapper.toDto(thesisRepository.saveAndFlush(thesis));
     }
 
     @Transactional
