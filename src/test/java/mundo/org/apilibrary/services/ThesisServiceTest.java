@@ -122,8 +122,7 @@ public class ThesisServiceTest {
     @Test
     void updateThesis_shouldReturnDto_whenSuccess() {
         when(thesisRepository.findById(thesisId)).thenReturn(Optional.of(thesis));
-        when(thesisMapper.toEntity(thesisCreationDTO)).thenReturn(thesis);
-        when(thesisRepository.save(thesis)).thenReturn(thesis);
+        when(thesisRepository.saveAndFlush(thesis)).thenReturn(thesis);
         when(thesisMapper.toDto(thesis)).thenReturn(thesisDTO);
 
         ThesisDTO result = thesisService.updateThesis(thesisId, thesisCreationDTO);

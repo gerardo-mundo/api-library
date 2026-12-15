@@ -24,5 +24,5 @@ public interface ThesisMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    void updateEntityFromDto(ThesisDTO dto, @MappingTarget Thesis entity);
+    void updateEntityFromDto(ThesisCreationDTO dto, @MappingTarget Thesis entity);
 }

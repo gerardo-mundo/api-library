@@ -56,7 +56,7 @@ public class ThesisController {
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
-    @PutMapping(path = "/update/{id}")
+    @PutMapping(path = "/{id}")
     public ResponseEntity<ApiResponse<ThesisDTO>> updateThesis(@PathVariable UUID id,
                                                                @RequestBody @Valid ThesisCreationDTO thesisCreationDTO) {
         ThesisDTO thesisUpdated = thesisService.updateThesis(id,  thesisCreationDTO);
