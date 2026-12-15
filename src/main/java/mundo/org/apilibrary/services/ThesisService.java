@@ -86,9 +86,10 @@ public class ThesisService {
     @Transactional
     @CacheEvict(value = "thesis", allEntries = true)
     public ThesisDTO updateThesis(UUID id, ThesisCreationDTO thesisDto) {
-        thesisRepository.findById(id).orElseThrow(()
+        Thesis thesis = thesisRepository.findById(id).orElseThrow(()
                 -> new EntityNotFoundException("Thesis with ID: " + id + " not found"));
 
+        thesisMapper.updateEntityFromDto(thesisDto, thesis);
         return thesisMapper.toDto(thesisRepository.saveAndFlush(thesisMapper.toEntity(thesisDto)));
     }
 
